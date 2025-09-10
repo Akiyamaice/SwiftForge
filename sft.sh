@@ -1,0 +1,22 @@
+CUDA_VISIBLE_DEVICES=1 \
+swift sft \
+    --model "/home/chenjy/data1/Desktop_1/wangchao/code/models/Qwen2.5-7B-Instruct" \
+    --train_type lora \
+    --dataset "/home/wangchao/107552401627/esm_code/datasets/school_math_0.25M/train.jsonl" \
+    --torch_dtype bfloat16 \
+    --num_train_epochs 3 \
+    --per_device_train_batch_size 1 \
+    --per_device_eval_batch_size 1 \
+    --learning_rate 1e-4 \
+    --lora_rank 8 \
+    --lora_alpha 32 \
+    --target_modules all-linear \
+    --eval_steps 50 \
+    --save_steps 50 \
+    --save_total_limit 2 \
+    --logging_steps 5 \
+    --max_length 2048 \
+    --output_dir output \
+    --system 'You are a helpful assistant.' \
+    --warmup_ratio 0.05 \
+    --dataloader_num_workers 4

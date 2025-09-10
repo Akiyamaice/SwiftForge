@@ -1,8 +1,8 @@
 CUDA_VISIBLE_DEVICES=1 \
 swift sft \
-    --model "/home/chenjy/data1/Desktop_1/wangchao/code/models/Qwen2.5-7B-Instruct" \
+    --model "" \
     --train_type lora \
-    --dataset "/home/wangchao/107552401627/esm_code/datasets/school_math_0.25M/train.jsonl" \
+    --dataset "" \
     --torch_dtype bfloat16 \
     --num_train_epochs 3 \
     --per_device_train_batch_size 1 \
